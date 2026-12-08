@@ -1,0 +1,15 @@
+server {
+  listen 80;
+  root /usr/share/nginx/html;
+  index index.html;
+
+  # Phones and the TV load the SPA from here; sockets go straight to BACKEND_URL (set at build time too).
+  location / {
+    try_files $uri /index.html;
+  }
+
+  location ~* \.(js|css|png|svg|mp3|ogg|wav)$ {
+    expires 1h;
+    add_header Cache-Control "public";
+  }
+}

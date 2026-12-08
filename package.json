@@ -1,0 +1,19 @@
+{
+  "name": "party-jeopardy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Jackbox-style Jeopardy-like quiz board: phones as buzzers, TV shows the board.",
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "sync-types": "tsx backend/scripts/sync-types.ts",
+    "predev": "npm run sync-types",
+    "dev": "concurrently -n server,web -c blue,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm -w backend run dev",
+    "dev:frontend": "npm -w frontend run dev",
+    "prebuild": "npm run sync-types",
+    "build": "npm -w backend run build && npm -w frontend run build",
+    "test": "npm -w backend run test",
+    "boards:validate": "npm -w backend run boards:validate"
+  },
+  "devDependencies": { "concurrently": "^8.2.2", "tsx": "^4.7.0" }
+}

@@ -1,0 +1,558 @@
+{
+  "id": "sample",
+  "title": "Sample board",
+  "lang": "en",
+  "rounds": [
+    {
+      "categories": [
+        {
+          "id": "a1",
+          "title": "Space",
+          "clues": [
+            {
+              "id": "a1-1",
+              "value": 200,
+              "clue": "This planet is known as the Red Planet.",
+              "answer": "Mars"
+            },
+            {
+              "id": "a1-2",
+              "value": 400,
+              "clue": "Earth's only natural satellite.",
+              "answer": "The Moon",
+              "accept": [
+                "moon"
+              ]
+            },
+            {
+              "id": "a1-3",
+              "value": 600,
+              "clue": "In 1969 this astronaut was the first person to walk on the Moon.",
+              "answer": "Neil Armstrong",
+              "accept": [
+                "armstrong"
+              ]
+            },
+            {
+              "id": "a1-4",
+              "value": 800,
+              "clue": "The largest planet in our solar system.",
+              "answer": "Jupiter"
+            },
+            {
+              "id": "a1-5",
+              "value": 1000,
+              "clue": "Our solar system sits in this galaxy.",
+              "answer": "The Milky Way",
+              "accept": [
+                "milky way"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a2",
+          "title": "Animals",
+          "clues": [
+            {
+              "id": "a2-1",
+              "value": 200,
+              "clue": "This big cat is nicknamed the king of the jungle.",
+              "answer": "Lion"
+            },
+            {
+              "id": "a2-2",
+              "value": 400,
+              "clue": "The largest animal on Earth, a mammal that lives in the sea.",
+              "answer": "Blue whale",
+              "accept": [
+                "whale"
+              ]
+            },
+            {
+              "id": "a2-3",
+              "value": 600,
+              "clue": "A group of lions is called this.",
+              "answer": "A pride",
+              "accept": [
+                "pride"
+              ]
+            },
+            {
+              "id": "a2-4",
+              "value": 800,
+              "clue": "This flightless Australian bird is the second-tallest bird in the world.",
+              "answer": "Emu"
+            },
+            {
+              "id": "a2-5",
+              "value": 1000,
+              "clue": "This Australian mammal lays eggs and has a bill like a duck.",
+              "answer": "Platypus"
+            }
+          ]
+        },
+        {
+          "id": "a3",
+          "title": "Food & Drink",
+          "clues": [
+            {
+              "id": "a3-1",
+              "value": 200,
+              "clue": "Spaghetti and lasagne come from this country.",
+              "answer": "Italy"
+            },
+            {
+              "id": "a3-2",
+              "value": 400,
+              "clue": "Sushi is traditionally made with this grain.",
+              "answer": "Rice"
+            },
+            {
+              "id": "a3-3",
+              "value": 600,
+              "clue": "Guacamole is mainly made from this fruit.",
+              "answer": "Avocado"
+            },
+            {
+              "id": "a3-4",
+              "value": 800,
+              "clue": "This spice, the world's most expensive by weight, comes from crocus flowers.",
+              "answer": "Saffron"
+            },
+            {
+              "id": "a3-5",
+              "value": 1000,
+              "clue": "Tofu is made from the curds of this bean's milk.",
+              "answer": "Soybean",
+              "accept": [
+                "soy",
+                "soya",
+                "soya bean",
+                "soy bean"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a4",
+          "title": "Movies",
+          "clues": [
+            {
+              "id": "a4-1",
+              "value": 200,
+              "clue": "In this animated film a clownfish named Marlin searches for his son.",
+              "answer": "Finding Nemo",
+              "accept": [
+                "nemo"
+              ]
+            },
+            {
+              "id": "a4-2",
+              "value": 400,
+              "clue": "Frodo must destroy this in 'The Lord of the Rings'.",
+              "answer": "The One Ring",
+              "accept": [
+                "ring",
+                "one ring"
+              ]
+            },
+            {
+              "id": "a4-3",
+              "value": 600,
+              "clue": "This director made 'Jaws' and 'E.T.'.",
+              "answer": "Steven Spielberg",
+              "accept": [
+                "spielberg"
+              ]
+            },
+            {
+              "id": "a4-4",
+              "value": 800,
+              "clue": "In this 1997 film, Jack and Rose meet on an ill-fated ship.",
+              "answer": "Titanic"
+            },
+            {
+              "id": "a4-5",
+              "value": 1000,
+              "clue": "This 2019 South Korean film won the Oscar for Best Picture.",
+              "answer": "Parasite"
+            }
+          ]
+        },
+        {
+          "id": "a5",
+          "title": "Geography",
+          "clues": [
+            {
+              "id": "a5-1",
+              "value": 200,
+              "clue": "Paris is the capital of this country.",
+              "answer": "France"
+            },
+            {
+              "id": "a5-2",
+              "value": 400,
+              "clue": "The longest river in Africa.",
+              "answer": "The Nile",
+              "accept": [
+                "nile"
+              ]
+            },
+            {
+              "id": "a5-3",
+              "value": 600,
+              "clue": "Mount Everest lies on the border of Nepal and this country or region.",
+              "answer": "China",
+              "accept": [
+                "tibet"
+              ]
+            },
+            {
+              "id": "a5-4",
+              "value": 800,
+              "clue": "This is the largest country in the world by area.",
+              "answer": "Russia"
+            },
+            {
+              "id": "a5-5",
+              "value": 1000,
+              "clue": "This African country's capital is Addis Ababa.",
+              "answer": "Ethiopia"
+            }
+          ]
+        },
+        {
+          "id": "a6",
+          "title": "Science",
+          "clues": [
+            {
+              "id": "a6-1",
+              "value": 200,
+              "clue": "H2O is the chemical formula for this.",
+              "answer": "Water"
+            },
+            {
+              "id": "a6-2",
+              "value": 400,
+              "clue": "This force keeps your feet on the ground.",
+              "answer": "Gravity"
+            },
+            {
+              "id": "a6-3",
+              "value": 600,
+              "clue": "This is the chemical symbol for gold.",
+              "answer": "Au"
+            },
+            {
+              "id": "a6-4",
+              "value": 800,
+              "clue": "This is called the powerhouse of the cell.",
+              "answer": "Mitochondria",
+              "accept": [
+                "mitochondrion"
+              ]
+            },
+            {
+              "id": "a6-5",
+              "value": 1000,
+              "clue": "He developed the theory of general relativity.",
+              "answer": "Albert Einstein",
+              "accept": [
+                "einstein"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        {
+          "id": "b1",
+          "title": "History",
+          "clues": [
+            {
+              "id": "b1-1",
+              "value": 200,
+              "clue": "The ancient Egyptians built these giant tombs for their pharaohs.",
+              "answer": "The Pyramids",
+              "accept": [
+                "pyramids",
+                "pyramid"
+              ]
+            },
+            {
+              "id": "b1-2",
+              "value": 400,
+              "clue": "This wall, built across northern China, is one of the world's best-known landmarks.",
+              "answer": "The Great Wall of China",
+              "accept": [
+                "great wall"
+              ]
+            },
+            {
+              "id": "b1-3",
+              "value": 600,
+              "clue": "In 1492 Christopher Columbus sailed across this ocean.",
+              "answer": "The Atlantic Ocean",
+              "accept": [
+                "atlantic"
+              ]
+            },
+            {
+              "id": "b1-4",
+              "value": 800,
+              "clue": "This Carthaginian general crossed the Alps with war elephants.",
+              "answer": "Hannibal"
+            },
+            {
+              "id": "b1-5",
+              "value": 1000,
+              "clue": "The Berlin Wall fell in this year.",
+              "answer": "1989"
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "title": "Music",
+          "clues": [
+            {
+              "id": "b2-1",
+              "value": 200,
+              "clue": "This Swedish group sang 'Dancing Queen'.",
+              "answer": "ABBA"
+            },
+            {
+              "id": "b2-2",
+              "value": 400,
+              "clue": "A standard piano has this many keys.",
+              "answer": "88",
+              "accept": [
+                "eighty eight",
+                "eighty-eight"
+              ]
+            },
+            {
+              "id": "b2-3",
+              "value": 600,
+              "clue": "This German composer wrote his Ninth Symphony while almost completely deaf.",
+              "answer": "Beethoven",
+              "accept": [
+                "ludwig van beethoven"
+              ]
+            },
+            {
+              "id": "b2-4",
+              "value": 800,
+              "clue": "Freddie Mercury was the lead singer of this band.",
+              "answer": "Queen"
+            },
+            {
+              "id": "b2-5",
+              "value": 1000,
+              "clue": "This Polish composer is famous for his nocturnes and polonaises for piano.",
+              "answer": "Chopin",
+              "accept": [
+                "frederic chopin"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "title": "Sports",
+          "clues": [
+            {
+              "id": "b3-1",
+              "value": 200,
+              "clue": "In football (soccer) this many players per team are on the pitch.",
+              "answer": "Eleven",
+              "accept": [
+                "11"
+              ]
+            },
+            {
+              "id": "b3-2",
+              "value": 400,
+              "clue": "The Olympic Games are held every this many years.",
+              "answer": "Four",
+              "accept": [
+                "4"
+              ]
+            },
+            {
+              "id": "b3-3",
+              "value": 600,
+              "clue": "This country has won the most men's football World Cups.",
+              "answer": "Brazil"
+            },
+            {
+              "id": "b3-4",
+              "value": 800,
+              "clue": "In tennis, this is the word for a score of zero.",
+              "answer": "Love"
+            },
+            {
+              "id": "b3-5",
+              "value": 1000,
+              "clue": "A marathon is about this many kilometres, to the nearest whole number.",
+              "answer": "42",
+              "accept": [
+                "forty two",
+                "forty-two",
+                "42.195"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "title": "Technology",
+          "clues": [
+            {
+              "id": "b4-1",
+              "value": 200,
+              "clue": "This company makes the iPhone.",
+              "answer": "Apple"
+            },
+            {
+              "id": "b4-2",
+              "value": 400,
+              "clue": "WWW stands for World Wide this.",
+              "answer": "Web"
+            },
+            {
+              "id": "b4-3",
+              "value": 600,
+              "clue": "This programming language is named after a snake-themed comedy group, and is popular in data science.",
+              "answer": "Python"
+            },
+            {
+              "id": "b4-4",
+              "value": 800,
+              "clue": "This Finnish-born engineer created the Linux kernel.",
+              "answer": "Linus Torvalds",
+              "accept": [
+                "torvalds",
+                "linus"
+              ]
+            },
+            {
+              "id": "b4-5",
+              "value": 1000,
+              "clue": "A byte is made up of this many bits.",
+              "answer": "Eight",
+              "accept": [
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "title": "Mythology",
+          "clues": [
+            {
+              "id": "b5-1",
+              "value": 200,
+              "clue": "In Norse myth this god wields the hammer Mjolnir.",
+              "answer": "Thor"
+            },
+            {
+              "id": "b5-2",
+              "value": 400,
+              "clue": "In Greek myth this king of the gods throws thunderbolts.",
+              "answer": "Zeus"
+            },
+            {
+              "id": "b5-3",
+              "value": 600,
+              "clue": "This hero of Greek myth completed twelve labours.",
+              "answer": "Heracles",
+              "accept": [
+                "hercules"
+              ]
+            },
+            {
+              "id": "b5-4",
+              "value": 800,
+              "clue": "This Greek monster with snakes for hair turns people to stone.",
+              "answer": "Medusa"
+            },
+            {
+              "id": "b5-5",
+              "value": 1000,
+              "clue": "In Norse myth this world tree connects the nine worlds.",
+              "answer": "Yggdrasil"
+            }
+          ]
+        },
+        {
+          "id": "b6",
+          "title": "Famous People",
+          "clues": [
+            {
+              "id": "b6-1",
+              "value": 200,
+              "clue": "This Swedish teen climate activist sailed across the Atlantic in 2019.",
+              "answer": "Greta Thunberg",
+              "accept": [
+                "thunberg",
+                "greta"
+              ]
+            },
+            {
+              "id": "b6-2",
+              "value": 400,
+              "clue": "This Polish-born scientist won Nobel Prizes in both Physics and Chemistry.",
+              "answer": "Marie Curie",
+              "accept": [
+                "curie",
+                "marie sklodowska curie"
+              ]
+            },
+            {
+              "id": "b6-3",
+              "value": 600,
+              "clue": "This painter created the Mona Lisa.",
+              "answer": "Leonardo da Vinci",
+              "accept": [
+                "da vinci",
+                "leonardo",
+                "davinci"
+              ]
+            },
+            {
+              "id": "b6-4",
+              "value": 800,
+              "clue": "This inventor held over 1,000 patents and developed a practical electric light bulb.",
+              "answer": "Thomas Edison",
+              "accept": [
+                "edison"
+              ]
+            },
+            {
+              "id": "b6-5",
+              "value": 1000,
+              "clue": "This Indian leader led a nonviolent movement for independence from British rule.",
+              "answer": "Mahatma Gandhi",
+              "accept": [
+                "gandhi"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final": {
+    "category": "Prizes",
+    "clue": "This Swedish chemist and inventor of dynamite left his fortune to create annual prizes.",
+    "answer": "Alfred Nobel",
+    "accept": [
+      "nobel"
+    ]
+  }
+}

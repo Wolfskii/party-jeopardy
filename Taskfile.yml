@@ -1,0 +1,6 @@
+version: '3'
+tasks:
+  dev: { desc: 'Backend + frontend (TV and phones at http://<LAN-IP>:5173)', cmds: [npm run dev] }
+  test: { desc: Run backend tests, cmds: [npm test] }
+  build: { desc: Type-check and build, cmds: [npm run build] }
+  boards:validate: { desc: Validate every board file, cmds: [npm run boards:validate] }

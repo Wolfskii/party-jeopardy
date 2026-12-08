@@ -18,6 +18,7 @@ export default defineConfig({
   define: { __LAN_IP__: JSON.stringify(lanIp()) },
   server: {
     port: Number(process.env.VITE_PORT) || 5173,
+    strictPort: !!process.env.VITE_PORT,
     host: true,
     proxy: {
       '/socket.io': { target: `http://localhost:${process.env.BACKEND_PORT || 3000}`, ws: true }

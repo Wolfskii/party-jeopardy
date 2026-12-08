@@ -2,7 +2,7 @@ import path from 'path';
 import { describe, expect, it } from 'vitest';
 import { Engine, GameError } from '../game/Engine';
 import { loadBoard } from '../game/boards';
-import { Room } from '../game/Room';
+import { Room } from 'party-kit/server';
 import type { Clock } from '../game/Scheduler';
 import { DEFAULT_SETTINGS, TIMING } from '../shared/constants';
 import type { Settings } from '../shared/types';
@@ -35,7 +35,7 @@ const dataDir = path.resolve(__dirname, '..', '..', 'data');
 
 function setup(n: number, settings: Partial<Settings> = {}) {
   const clock = new FakeClock();
-  const room = new Room('ABCDEF', true, { ...DEFAULT_SETTINGS, ...settings });
+  const room = new Room<Settings>('ABCDEF', { ...DEFAULT_SETTINGS, ...settings });
   const ids = Array.from({ length: n }, (_, i) => room.join({ socketId: `s${i}`, name: `P${i}` }).player.id);
   const engine = new Engine(room, { clock, random: mulberry32(11), onChange: () => undefined, loadBoard: (id) => loadBoard(dataDir, id) });
   engine.start();

@@ -58,9 +58,12 @@ export interface PublicPlayer {
   name: string;
   color: string;
   avatar: string;
+  /** Uploaded photo URL (served by the backend), or null. */
+  photo: string | null;
   score: number;
   isConnected: boolean;
   isOwner: boolean;
+  isBot: boolean;
 }
 
 export interface BoardView {

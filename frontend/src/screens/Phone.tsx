@@ -1,23 +1,20 @@
 import { useEffect, useState } from 'react';
+import { BackToParty, JoinForm, ProfileEditor, useCountdown, type PartyConnection } from 'party-kit/client';
+import { Face } from '../components/Face';
 import { Scoreboard, money } from '../components/Scoreboard';
-import { useCountdown, useGame } from '../context/useGame';
 import type { RoomState } from '../shared/types';
 
 type Emit = (ev: string, payload?: unknown) => void;
 
-export function Phone({ code }: { code: string }) {
-  const { state, error, me, emit, join, clockOffset } = useGame('player', code);
-  const [name, setName] = useState('');
+export function Phone({ conn, code }: { conn: PartyConnection<RoomState>; code: string }) {
+  const { state, error, me, emit, join, updateProfile, sendDraft, clockOffset, partyLobby, restoring, closedMessage } = conn;
   const mine = state?.players.find((p) => p.id === me?.playerId);
 
   if (!mine || !state) {
+    if (restoring) return <main className="phone center"><h1 className="logo">Party Jeopardy</h1><p>Getting your seat back…</p></main>;
     return (
       <main className="phone">
-        <h1 className="logo">Party Jeopardy</h1>
-        <p className="muted">Room {code}</p>
-        <input value={name} maxLength={16} placeholder="Your name" onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && name.trim() && join(name)} />
-        <button className="primary" disabled={!name.trim()} onClick={() => join(name)}>Join</button>
-        {error && <p className="err">{error}</p>}
+        <JoinForm roomCode={code} error={error ?? closedMessage} title={<h1 className="logo">Party Jeopardy</h1>} onJoin={join} onDraft={sendDraft} />
       </main>
     );
   }
@@ -25,7 +22,9 @@ export function Phone({ code }: { code: string }) {
   return (
     <main className="phone">
       <header>
-        <span className="who" style={{ background: mine.color }}>{mine.avatar} {mine.name}{mine.isOwner ? ' 👑' : ''}</span>
+        {state.phase === 'lobby'
+          ? <><ProfileEditor me={mine} onChange={updateProfile} /><BackToParty available={partyLobby} role="player" emit={emit} isOwner={mine.isOwner} /></>
+          : <span className="who" style={{ background: mine.color }}><Face p={mine} size={22} /> {mine.name}{mine.isOwner ? ' 👑' : ''}</span>}
         {state.phase !== 'lobby' && <strong className={mine.score < 0 ? 'neg' : ''}>{money(mine.score)}</strong>}
       </header>
       <Body state={state} meId={mine.id} owner={mine.isOwner} emit={emit} clockOffset={clockOffset} />

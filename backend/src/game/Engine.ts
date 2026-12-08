@@ -2,10 +2,10 @@ import { DAILY_DOUBLES_PER_ROUND, MIN_PLAYERS, MIN_WAGER, TIMING } from '../shar
 import type { Board, BoardView, Clue, ClueView, FinalResult, FinalView, Phase, RevealView, RoomState, Settings } from '../shared/types';
 import { shuffle } from '../util/rng';
 import { isCorrect } from './boards';
-import type { Room } from './Room';
+import { GameError, type Room } from 'party-kit/server';
 import { Scheduler, type Clock } from './Scheduler';
 
-export class GameError extends Error {}
+export { GameError };
 
 export interface EngineDeps {
   clock: Clock;
@@ -51,7 +51,12 @@ export class Engine {
   private finalAnswers = new Map<string, string>();
   private finalResults: FinalResult[] | null = null;
 
-  constructor(private readonly room: Room, private readonly deps: EngineDeps) {
+  /** Money per player. Kept here: party-kit players carry no game data. */
+  private scores = new Map<string, number>();
+  score(id: string): number { return this.scores.get(id) ?? 0; }
+  private addScore(id: string, delta: number): number { const v = this.score(id) + delta; this.scores.set(id, v); return v; }
+
+  constructor(private readonly room: Room<Settings>, private readonly deps: EngineDeps) {
     this.scheduler = new Scheduler(deps.clock);
   }
 
@@ -76,7 +81,7 @@ export class Engine {
     } catch {
       throw new GameError('That board could not be loaded');
     }
-    for (const p of this.room.players) p.score = 0;
+    this.scores.clear();
     this.roundIdx = 0;
     this.control = shuffle(players.map((p) => p.id), this.deps.random)[0];
     this.startRound();
@@ -142,7 +147,7 @@ export class Engine {
     this.buzzer = null;
 
     if (dd) {
-      const score = this.room.getPlayer(playerId)?.score ?? 0;
+      const score = this.score(playerId);
       this.wagerMax = Math.max(score, 1000 * mult);
       this.phase = 'wager';
       this.deadline = this.now + TIMING.wagerMs;
@@ -218,11 +223,11 @@ export class Engine {
     const player = this.room.getPlayer(this.buzzer)!;
     const value = this.cur.value;
     if (correct) {
-      player.score += value;
+      this.addScore(player.id, value);
       this.control = player.id;
       return this.finishClue(true, player.id, said, value);
     }
-    player.score -= value;
+    this.addScore(player.id, -value);
     this.lastWrong = { playerId: player.id, said, delta: -value };
     this.excluded.add(player.id);
     const someoneLeft = !this.cur.dailyDouble && this.room.connectedPlayers().some((p) => !this.excluded.has(p.id));
@@ -255,7 +260,7 @@ export class Engine {
     this.roundIdx++;
     if (this.roundIdx < Math.min(this.room.settings.rounds, this.board!.rounds.length)) {
       // The player in last place chooses first in the next round.
-      const players = this.room.connectedPlayers().sort((a, b) => a.score - b.score);
+      const players = this.room.connectedPlayers().sort((a, b) => this.score(a.id) - this.score(b.id));
       if (players[0]) this.control = players[0].id;
       return this.startRound();
     }
@@ -285,7 +290,7 @@ export class Engine {
   // ---------- Final ----------
 
   private startFinal(): void {
-    this.finalists = this.room.players.filter((p) => p.score > 0 && p.isConnected).map((p) => p.id);
+    this.finalists = this.room.players.filter((p) => this.score(p.id) > 0 && p.isConnected).map((p) => p.id);
     if (this.finalists.length === 0) return this.gameOver();
     this.finalWagers.clear();
     this.finalAnswers.clear();
@@ -301,7 +306,7 @@ export class Engine {
   private finalWager(playerId: string, amount: number): void {
     if (!this.finalists.includes(playerId)) throw new GameError('Only players with points play the final');
     if (this.finalWagers.has(playerId)) throw new GameError('You already wagered');
-    const score = this.room.getPlayer(playerId)!.score;
+    const score = this.score(playerId);
     this.finalWagers.set(playerId, Math.min(score, Math.max(0, Math.floor(amount))));
     if (this.finalists.every((id) => this.finalWagers.has(id))) return this.startFinalAnswer();
     this.deps.onChange();
@@ -333,8 +338,8 @@ export class Engine {
       const wager = this.finalWagers.get(id) ?? 0;
       const answer = this.finalAnswers.get(id) ?? '';
       const correct = isCorrect(answer, f.answer, f.accept);
-      p.score += correct ? wager : -wager;
-      return { playerId: id, wager, answer, correct, scoreAfter: p.score };
+      const scoreAfter = this.addScore(p.id, correct ? wager : -wager);
+      return { playerId: id, wager, answer, correct, scoreAfter };
     });
     this.phase = 'final_reveal';
     this.deadline = this.now + TIMING.finalRevealMs;
@@ -352,7 +357,7 @@ export class Engine {
   playAgain(): void {
     if (this.phase !== 'game_over') throw new GameError('The game is not over yet');
     this.scheduler.cancelAll();
-    for (const p of this.room.players) p.score = 0;
+    this.scores.clear();
     this.board = null;
     this.cur = null;
     this.revealView = null;
@@ -366,6 +371,11 @@ export class Engine {
   onConnectionChange(): void {
     if (this.phase === 'board') this.ensureControl();
     if (this.phase === 'final_wager' && this.finalists.every((id) => this.finalWagers.has(id) || !this.room.getPlayer(id)?.isConnected)) this.startFinalAnswer();
+  }
+
+  /** Before the first clue, anyone who leaves is dropped from the room (party-kit decides when). */
+  isOpenLobby(): boolean {
+    return this.phase === 'lobby';
   }
 
   dispose(): void {
@@ -412,10 +422,7 @@ export class Engine {
     return {
       code: this.room.code,
       phase: this.phase,
-      players: this.room.players.map((p) => ({
-        id: p.id, name: p.name, color: p.color, avatar: p.avatar, score: p.score,
-        isConnected: p.isConnected, isOwner: p.id === this.room.ownerPlayerId
-      })),
+      players: this.room.players.map((p) => ({ ...this.room.publicPlayer(p), score: this.score(p.id) })),
       settings: this.room.settings,
       now: this.now,
       deadline: this.deadline,

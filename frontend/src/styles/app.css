@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: radial-gradient(circle at 50% 0%, #1a3be0, #060d4a 70%); color: #fff; min-height: 100vh; }
 h1, h2, h3, p { margin: 0; }
-.logo { font-size: 1.6rem; font-weight: 800; letter-spacing: .04em; color: var(--gold); text-shadow: 0 2px 0 #0006; }
+.logo { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 2.2rem; letter-spacing: .04em; color: var(--gold); text-shadow: 0 3px 0 #000a, 0 0 18px #ffd23f55; text-transform: uppercase; }
 .muted { opacity: .7; } .neg { color: #ff8c8c; } .center { text-align: center; align-items: center; }
 .err { color: #ff9a9a; font-weight: 600; }
 header { display: flex; justify-content: space-between; align-items: center; width: 100%; }
@@ -61,3 +61,42 @@ input { font: inherit; width: 100%; padding: .85rem 1rem; border-radius: .7rem; 
 .mini-cell { padding: .9rem 0; font-size: .95rem; background: var(--cell); color: var(--gold); border-radius: .4rem; }
 .mini-cell:disabled { opacity: .15; }
 @media (max-width: 700px) { .lobby { grid-template-columns: 1fr; } .tv { padding: 1rem; } }
+
+/* ---- TV lobby: a game-show set. Category strip, a clue-cell join card, contestants behind lit podiums. ---- */
+.jp-lobby { display: flex; flex-direction: column; align-items: center; gap: clamp(.9rem, 2.4vh, 1.8rem); }
+.jp-category { font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: .06em; font-size: 1.7rem; background: var(--cell); padding: .5rem 1.8rem; border-radius: 6px;
+  box-shadow: inset 0 0 0 3px #0005, 0 8px 18px #0007; text-shadow: 0 3px 0 #000a; display: flex; gap: 1rem; align-items: baseline; }
+.jp-category span { font-family: Inter, system-ui, sans-serif; text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 600; opacity: .8; text-shadow: none; }
+.jp-join { background: radial-gradient(circle at 50% 30%, #1f45ff, var(--cell) 55%, #0a1a8a); padding: 1.2rem 2rem 1.2rem 1.2rem; border-radius: 10px;
+  box-shadow: 0 0 0 4px #000a, 0 0 0 8px var(--gold), 0 18px 40px #000a; }
+.jp-join .pk-join-qr { width: clamp(130px, 19vh, 210px); height: clamp(130px, 19vh, 210px); border-radius: 6px; border: 4px solid var(--gold); }
+.jp-join .pk-join-title { font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: 1.3rem; text-shadow: 0 2px 0 #000a; }
+.jp-join .pk-join-code { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 4.2rem; line-height: 1; letter-spacing: .35rem; color: var(--gold); text-shadow: 0 4px 0 #000c, 0 0 24px #ffd23f66; }
+.jp-join .pk-btn { background: #050c3a99; border: 2px solid #ffffff33; }
+.jp-waiting { font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: 1.4rem; opacity: .8; }
+
+.jp-podiums { list-style: none; margin: .8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem 1.4rem; }
+.jp-podium { display: flex; flex-direction: column; align-items: center; animation: jp-rise .6s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: calc(var(--i) * 80ms); }
+.jp-podium.away { opacity: .45; filter: grayscale(.6); }
+.jp-spot { position: relative; overflow: visible; display: grid; place-items: center; width: clamp(70px, 10vh, 112px); height: clamp(70px, 10vh, 112px); border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #fff, color-mix(in srgb, var(--c) 45%, #fff) 70%); box-shadow: 0 0 0 4px var(--c), 0 0 30px color-mix(in srgb, var(--c) 70%, transparent); margin-bottom: -14px; z-index: 1;
+  animation: jp-bob 2.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.45s); }
+.jp-face { font-size: clamp(42px, 6.2vh, 70px); line-height: 1; }
+.jp-photo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.jp-podium.ghost { opacity: .7; }
+.jp-podium.ghost .jp-spot { box-shadow: 0 0 0 4px #ffffff55; outline: 3px dashed #ffffff88; outline-offset: 4px; }
+.jp-podium.ghost .jp-name { font-family: Inter, system-ui, sans-serif; font-size: 1.1rem; font-weight: 700; }
+.header-right { display: flex; align-items: center; gap: 1rem; }
+.jp-crown { position: absolute; top: -1.5rem; font-size: 1.7rem; transform: rotate(-12deg); filter: drop-shadow(0 2px 2px #0008); }
+.jp-desk { display: flex; flex-direction: column; align-items: stretch; width: clamp(150px, 18vh, 200px); background: linear-gradient(#1a3be0, #0b1f8f); border: 3px solid #000; border-radius: 6px 6px 2px 2px;
+  box-shadow: inset 0 0 0 3px #ffffff22, 0 12px 0 -4px #050c3a, 0 16px 26px #0008; padding: 1rem .6rem .7rem; gap: .5rem; clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%); }
+.jp-score { font-family: 'Anton', Impact, sans-serif; font-size: 1.6rem; text-align: center; background: #050c3a; color: #fff; border-radius: 4px; padding: .1rem 0; box-shadow: inset 0 0 10px #000; letter-spacing: .04em; }
+.jp-name { font-family: 'Caveat Brush', cursive; font-size: 1.7rem; line-height: 1.1; text-align: center; color: #fff; text-shadow: 0 0 10px #9fc0ff; display: flex; align-items: center; justify-content: center; gap: .35rem;
+  border-top: 3px solid var(--c); padding-top: .35rem; white-space: nowrap; overflow: hidden; }
+.jp-googly { display: inline-flex; gap: 2px; font-size: .6em; flex: none; }
+.jp-googly i { width: 1.05em; height: 1.05em; border-radius: 50%; background: #fff; border: 1.5px solid #0008; display: grid; place-items: center; }
+.jp-googly b { width: .5em; height: .5em; border-radius: 50%; background: #111; animation: jp-look 4.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.9s); }
+@keyframes jp-rise { from { opacity: 0; transform: translateY(60px); } }
+@keyframes jp-bob { to { transform: translateY(-6px); } }
+@keyframes jp-look { 0%, 20% { transform: translate(0, 0); } 26%, 42% { transform: translate(.22em, -.1em); } 48%, 62% { transform: translate(-.24em, .12em); } 70% { transform: translate(-.2em, -.2em); } 78%, 100% { transform: translate(0, 0); } }
+@media (prefers-reduced-motion: reduce) { .jp-podium, .jp-spot, .jp-googly b { animation: none; } }
